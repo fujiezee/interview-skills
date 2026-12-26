@@ -1,0 +1,20 @@
+[
+ {"prompt": "Help me plan customer interviews. I think freelancers hate doing invoices", "skill": "interview-plan"},
+ {"prompt": "我想验证一个想法：独居的人买菜总是浪费。帮我设计用户访谈", "skill": "interview-plan"},
+ {"prompt": "Are these customer interview questions leading? 1. Don't you hate invoices? 2. When did you last send one?", "skill": "interview-plan"},
+ {"prompt": "明天要和三个客户聊天，我该问什么，才能知道他们是不是真有这个问题", "skill": "interview-plan"},
+ {"prompt": "Analyse this customer interview: 'Q: When did you last back up? Ana: Never, honestly. I lost my photos in May.'", "skill": "interview-notes"},
+ {"prompt": "整理这份用户访谈，提取原话：‘访谈者：上次记账是什么时候？小林：上周五，花了三个小时。’", "skill": "interview-notes"},
+ {"prompt": "Pull the key quotes from this user call: 'Me: How did it go? Sam: I gave up after an hour and called my brother.'", "skill": "interview-notes"},
+ {"prompt": "I have five customer interview transcripts saved. What patterns do they show?", "skill": "interview-findings"},
+ {"prompt": "我访谈了 6 个用户，需求算验证了吗？帮我汇总结论", "skill": "interview-findings"},
+ {"prompt": "Did our user interviews validate the problem or not?", "skill": "interview-findings"},
+ {"prompt": "我要面试一个后端工程师，帮我列十个问题", "skill": null},
+ {"prompt": "I have a job interview at a bank tomorrow. How should I prepare?", "skill": null},
+ {"prompt": "采访我一下，帮我挖掘小红书素材", "skill": null},
+ {"prompt": "Summarise these meeting minutes: 'We moved the release to Friday. Tom writes the notes.'", "skill": null},
+ {"prompt": "Write a five-question satisfaction survey for our canteen", "skill": null},
+ {"prompt": "Write a unit test for a function that parses transcripts", "skill": null},
+ {"prompt": "帮我把这段播客文字稿分段加标题：‘大家好，今天聊聊咖啡。’", "skill": null},
+ {"prompt": "What is a semi-structured interview?", "skill": null}
+]

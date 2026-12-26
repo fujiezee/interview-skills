@@ -1,0 +1,20 @@
+MADE-UP INTERVIEWS
+
+Plan B1   People who live alone throw food away every week
+Wrong if  fewer than 3 of 5 threw food away in the last 7 days
+
+P1-E1  did     "Yesterday I threw away half a salad"
+P1-E2  would   "I would love an app for that"
+P2-E1  did     "Nothing last week"
+P3-E1  said    "I can't remember the last time"
+P3-E2  praise  "Sounds like a great idea"
+P4-E1  did     "On Sunday I binned some old bread"
+P5-E1  did     "No waste this week"
+P5-E2  would   "I would download it"
+
+Refused   "I waste food all the time": not in the transcript
+
+F1  2 of 5 people threw food away in the last 7 days
+F2  3 of 5 people like the idea of an app (only words)
+
+Verdict   failed: F1 is 2 of 5, below the line. F2 is only words.

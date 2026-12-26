@@ -1,6 +1,6 @@
 # 001: Customer interview skills with checked quotes
 
-Status: draft, waiting for the user's confirmation
+Status: confirmed, in progress
 
 ## Goal
 
@@ -20,9 +20,10 @@ in Chinese and English. Repository docs are in English, with a Chinese README.
 - In one study, an average of 58% of the quotes in Microsoft Copilot's analysis
   of interview data were made up
   ([PLoS One, 2025](https://doi.org/10.1371/journal.pone.0330217)). It covers one
-  tool and health topics, and a
-  [correction](https://doi.org/10.1371/journal.pone.0337734) exists that has not
-  been read yet. It shows the risk, not the rate for other models.
+  tool and health topics. A
+  [correction](https://doi.org/10.1371/journal.pone.0337734) replaced two
+  supporting tables and a figure about the quotes; it does not mention a change
+  to this number. It shows the risk, not the rate for other models.
 - Writing an interview guide is already well served by other tools, so it is the
   smaller part here.
 
@@ -142,7 +143,7 @@ per participant, and the record holds only plans and conclusions without quotes.
 
 Nothing to start. One real transcript with names removed would be the best test.
 
-## Proposed defaults
+## Confirmed defaults
 
 - Repository name `interview-skills`, MIT license, no product promotion
 - English README as the main one, with `README.zh-CN.md`
