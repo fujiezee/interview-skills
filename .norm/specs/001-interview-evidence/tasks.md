@@ -9,4 +9,4 @@
   written; needs a signed-in Claude Code)
 - [x] English and Chinese READMEs with light and dark images
 - [x] Installation in Claude Code, Codex, and the skills CLI
-- [ ] Links between all five repositories
+- [x] Links between all five repositories
