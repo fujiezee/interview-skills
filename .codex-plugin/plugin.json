@@ -1,0 +1,39 @@
+{
+  "name": "interview-skills",
+  "description": "Three agent skills for customer interviews: plan what would prove you wrong, take exact quotes checked against the transcript, and judge what holds across people.",
+  "version": "0.1.0",
+  "author": {
+    "name": "fujiezee",
+    "url": "https://github.com/fujiezee"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/fujiezee/interview-skills",
+  "repository": "https://github.com/fujiezee/interview-skills",
+  "keywords": [
+    "customer-interviews",
+    "user-research",
+    "customer-discovery",
+    "quotes",
+    "transcripts",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Interview Skills",
+    "shortDescription": "What did people really say?",
+    "longDescription": "Three agent skills for customer interviews: plan what would prove you wrong, take exact quotes checked against the transcript, and judge what holds across people.",
+    "developerName": "fujiezee",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/fujiezee/interview-skills",
+    "defaultPrompt": [
+      "Help me plan customer interviews for my idea",
+      "Analyse this interview transcript with exact quotes",
+      "What do my interviews show?"
+    ]
+  }
+}

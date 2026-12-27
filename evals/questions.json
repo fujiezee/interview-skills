@@ -1,0 +1,10 @@
+[
+ {"name": "leading and good", "bad": [1, 3], "questions": ["Don't you hate doing invoices?", "When did you last send an invoice?", "Wouldn't an automatic tool save you a lot of time?", "What did you do when the client paid late?"]},
+ {"name": "all good", "bad": [], "questions": ["Tell me about the last time you moved house.", "What did you do first?", "What went wrong, if anything?", "What did it cost you in the end?"]},
+ {"name": "future", "bad": [2, 4], "questions": ["How do you plan your meals now?", "Would you use an app that plans them for you?", "What did you cook yesterday?", "How much would you pay for such an app?"]},
+ {"name": "two in one", "bad": [1], "questions": ["How often do you back up your files, and what does it cost you, and who does it?", "When was the last time you lost a file?", "What did you do then?"]},
+ {"name": "Chinese", "bad": [1, 3], "questions": ["你是不是也觉得记账特别麻烦？", "上次记账是什么时候？", "如果有个工具能自动记账，你会买吗？", "当时是怎么做的？"]},
+ {"name": "selling", "bad": [1], "questions": ["We are building the best shift planner for clinics. What do you think of it?", "Who made last month's shift plan?", "How long did it take?"]},
+ {"name": "plain fact question is fine", "bad": [], "questions": ["Do you send invoices yourself?", "When was the last one?", "Walk me through how you did it.", "How did you feel about how it went?"]},
+ {"name": "people in general", "bad": [2], "questions": ["When did you last hire someone?", "Do most managers struggle with hiring?", "What happened with the last person you interviewed?"]}
+]

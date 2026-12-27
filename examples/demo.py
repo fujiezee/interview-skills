@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""From the plan to a conclusion that goes against the idea. All interviews are made up.
+
+  python3 examples/demo.py
+"""
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared" / "scripts"))
+import interviewbook  # noqa: E402
+
+BELIEF = "People who live alone throw food away every week"
+WRONG_IF = "fewer than 3 of 5 threw food away in the last 7 days"
+ANSWERS = (  # what each person said, then the quotes taken from it
+    ("Yesterday I threw away half a salad. I would love an app for that.", (("Yesterday I threw away half a salad", "did"), ("I would love an app for that", "would"))),
+    ("Nothing last week. I freeze everything.", (("Nothing last week", "did"),)),
+    ("I can't remember the last time. Sounds like a great idea, though.", (("I can't remember the last time", "said"), ("Sounds like a great idea", "praise"))),
+    ("On Sunday I binned some old bread.", (("On Sunday I binned some old bread", "did"),)),
+    ("No waste this week, I eat at work. But I would download it.", (("No waste this week", "did"), ("I would download it", "would"))),
+)
+
+
+def run(*args, stdin=""):
+    out, sys.stdin = io.StringIO(), io.StringIO(stdin)
+    with contextlib.redirect_stdout(out):
+        if interviewbook.main([str(a) for a in args]):
+            raise SystemExit("demo failed")
+    return json.loads(out.getvalue())
+
+
+with tempfile.TemporaryDirectory() as folder:
+    os.environ["INTERVIEW_SKILLS_HOME"] = folder
+    sys.stdout.reconfigure(encoding="utf-8")
+    print("MADE-UP INTERVIEWS\n")
+    plan = run("plan", "--belief", BELIEF, "--wrong-if", WRONG_IF, "--who", "lives alone, cooks at home")["id"]
+    print(f"Plan {plan}   {BELIEF}\nWrong if  {WRONG_IF}\n")
+    for said, quotes in ANSWERS:
+        pid = run("transcript-add", "-", "--participant", "Guest", "--other", "Q", stdin=f"Q: When did you last throw food away?\nGuest: {said}")["id"]
+        for e in run("evidence-add", pid, "-", stdin=json.dumps([{"quote": q, "kind": k} for q, k in quotes]))["saved"]:
+            print(f"{e['id']}  {e['kind']:<7} \"{e['quote']}\"")
+    bad = run("evidence-add", "P2", "-", stdin=json.dumps([{"quote": "I waste food all the time", "kind": "did"}]))["refused"][0]
+    print(f"\nRefused   \"{bad['quote']}\": {bad['reason']}\n")
+    f1 = run("finding-add", "--text", "threw food away in the last 7 days", "--for", "P1-E1", "P4-E1", "--against", "P2-E1", "P5-E1")
+    f2 = run("finding-add", "--text", "like the idea of an app", "--for", "P1-E2", "P3-E2", "P5-E2")
+    for f in (f1, f2):
+        print(f"{f['id']}  {f['count']} {f['text']}" + (" (only words)" if f["only_words"] else ""))
+    end = run("conclude", plan, "--verdict", "failed", "--reason", "F1 is 2 of 5, below the line. F2 is only words.", "--findings", "F1", "F2", "--approved")
+    print(f"\nVerdict   {end['verdict']}: {end['reason']}")

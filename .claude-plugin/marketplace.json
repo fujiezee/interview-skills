@@ -1,0 +1,20 @@
+{
+  "name": "interview-skills",
+  "owner": {
+    "name": "fujiezee",
+    "url": "https://github.com/fujiezee"
+  },
+  "metadata": {
+    "description": "Three agent skills for customer interviews: plan what would prove you wrong, take exact quotes checked against the transcript, and judge what holds across people."
+  },
+  "plugins": [
+    {
+      "name": "interview-skills",
+      "source": "./",
+      "description": "Three agent skills for customer interviews: plan what would prove you wrong, take exact quotes checked against the transcript, and judge what holds across people.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

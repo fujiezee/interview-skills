@@ -1,0 +1,20 @@
+{
+  "name": "interview-skills",
+  "interface": {
+    "displayName": "Interview Skills"
+  },
+  "plugins": [
+    {
+      "name": "interview-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
