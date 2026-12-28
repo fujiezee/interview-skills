@@ -8,12 +8,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GROUND, EVIDENCE, ASKING = (f"references/{n}.md" for n in ("ground-rules", "evidence", "asking"))
+GROUND, EVIDENCE, ASKING, RECRUITING = (f"references/{n}.md" for n in ("ground-rules", "evidence", "asking", "recruiting"))
 BOOK = "scripts/interviewbook.py"
 NEEDS = {
     "interview-plan": [GROUND, ASKING, BOOK],
+    "interview-recruit": [GROUND, RECRUITING, BOOK],
     "interview-notes": [GROUND, EVIDENCE, BOOK],
     "interview-findings": [GROUND, EVIDENCE, BOOK],
+    "interview-feedback": [GROUND, EVIDENCE, BOOK],
 }
 
 

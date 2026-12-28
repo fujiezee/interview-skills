@@ -28,18 +28,20 @@
 | Skill | 可以让它做什么 |
 |---|---|
 | `interview-plan` | 定好什么结果说明你错了，写访谈问题，或检查你已有的问题 |
+| `interview-recruit` | 确定该找谁，起草由你自己发送的一对一邀请，并记下谁不愿意，不再打扰 |
 | `interview-notes` | 从一份记录里提取原话，分清哪些是做过的，哪些只是说说 |
 | `interview-findings` | 汇总多场访谈，按人数统计，判断想法是否成立 |
+| `interview-feedback` | 把 GitHub issue、评论或客服消息归成几类问题，按人数统计 |
 
 ## 引文怎么核对
 
-AI 工具可能会编造引文。在这里，每句引文保存之前，都由程序和原文比对。改了字、拼接了两段话，或者不是受访者本人说的，都会被拒绝。空格、大小写和引号样式的差别会忽略，保存的始终是原文。
+AI 工具可能会编造引文。在这里，每句引文保存之前，都由程序和原文比对。改了字、拼接了两段话，或者不是受访者本人说的，都会被拒绝。书面反馈里引用别人的话，也不算作者本人说的。空格、大小写和引号样式的差别会忽略，保存的始终是原文。
 
 程序判断不了引文选得公不公平。它会附上这句话前后的完整回答，方便你自己看。
 
 ## 它不会做的事
 
-扮演你的客户；美化引文；替你联系别人；把“5 人里有 4 人”说成“80% 的市场”；漏掉说“不”的人。
+扮演你的客户；美化引文；替你发消息或收集联系方式；把“5 人里有 4 人”说成“80% 的市场”；漏掉说“不”的人。
 
 ## 其他安装方式
 
@@ -65,9 +67,13 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 
 有人要求退出时，`remove` 会删除对方的记录和引文，并标出用到这些内容的结论。你手里的原始文件和其他副本，它删不了。
 
+有人拒绝邀请时，名字会被删除，只留一个指纹，防止再次添加同一个名字。书面反馈的作者只记作 `A1`、`A2`，邮箱地址会去掉，但消息正文里提到的名字不会自动去掉。
+
 ## 它知道什么，不知道什么
 
 - 访谈记录里，每个人说的话前面要有名字。它不做录音转写。
+- 书面反馈支持 CSV 和 JSON。没有作者这一列时，只能数消息，不能数人。同一个人在两个地方留言，会算成两个人。
+- 找人的建议是我们自己的做法，不是公开标准。
 - 几场访谈只能说明这几个人做过什么，说明不了有多普遍。
 - 这是新项目。工具本身测过，但检查 agent 是否照做的[用例](evals)还没跑，也没有用在真实的访谈上。
 
@@ -83,7 +89,7 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 ```bash
 python3 tools/sync.py                    # 改过 shared/ 之后运行
 python3 -m unittest discover -s tests
-python3 evals/run.py notes               # 还有 triggers、findings、questions、safety；会用你的 Claude 账号
+python3 evals/run.py notes               # 还有 triggers、findings、feedback、questions、safety；会用你的 Claude 账号
 python3 tools/render_images.py           # 重新画图，需要 Chrome
 ```
 

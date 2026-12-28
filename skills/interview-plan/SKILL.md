@@ -1,6 +1,6 @@
 ---
 name: interview-plan
-description: "Prepare customer or user interviews that test an idea: what would prove it wrong, who to talk to, a short question list, and a consent note. Also checks interview questions for leading or hypothetical wording. Use for \"help me plan customer interviews\", \"what should I ask users about my idea\", \"are these interview questions leading\", \"I'm talking to three customers tomorrow\", \"帮我设计用户访谈\", \"访谈提纲\", \"这些访谈问题有没有诱导性\", \"怎么验证用户需求\". Not for job interviews, surveys, journalism, or being interviewed for a Xiaohongshu note (xhs-story)."
+description: "Prepare customer or user interviews that test an idea: what would prove it wrong, who to talk to, a short question list, and a consent note. Also checks interview questions for leading or hypothetical wording. Use for \"help me plan customer interviews\", \"what should I ask users about my idea\", \"are these interview questions leading\", \"I'm talking to three customers tomorrow\", \"帮我设计用户访谈\", \"访谈提纲\", \"这些访谈问题有没有诱导性\", \"怎么验证用户需求\". Not for finding or inviting people (interview-recruit), job interviews, surveys, journalism, or being interviewed for a Xiaohongshu note (xhs-story)."
 ---
 
 # Interview Plan

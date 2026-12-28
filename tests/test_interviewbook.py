@@ -238,8 +238,161 @@ class Repository(unittest.TestCase):
         load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
         claude, codex = load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json")
         market = load(".claude-plugin/marketplace.json")["plugins"][0]
-        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.1.0"})
+        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.2.0"})
         self.assertEqual({claude["name"], codex["name"], market["name"], load(".agents/plugins/marketplace.json")["plugins"][0]["name"]}, {"interview-skills"})
+
+
+class Invites(Case):
+    def invite(self, name="@Ana_K", **kw):
+        return self.run_tool("invite-add", name, "--found", "forum", "--fits", "sent an invoice last week", **kw)
+
+    def mark(self, *states, who="C1", **kw):
+        for s in states:
+            out = self.run_tool("invite-mark", who, s, **kw)
+        return out
+
+    def test_a_no_deletes_the_name_and_blocks_it(self):
+        self.invite()
+        self.mark("asked", "declined")
+        stored = (self.home / "contacts.json").read_text(encoding="utf-8")
+        self.assertNotIn("ana_k", stored.casefold())
+        self.assertNotIn("invoice", stored)
+        for same in ("@Ana_K", "ana_k", " ANA_K "):
+            self.invite(same, fails="said no before")
+        self.assertEqual(self.invite("@Ben")["id"], "C2")
+
+    def test_same_person_once(self):
+        self.invite()
+        self.invite("ana_k", fails="already on the list as C1")
+
+    def test_only_one_reminder(self):
+        self.invite()
+        self.mark("reminded", fails="next can be: asked, declined")
+        self.mark("asked", "reminded")
+        self.mark("reminded", fails="C1 is reminded")
+        self.mark("no_answer")
+        self.mark("reminded", fails="C1 is no_answer")
+
+    def test_a_no_is_final_and_possible_at_any_time(self):
+        self.invite()
+        self.mark("asked", "agreed", "talked", "declined")
+        self.mark("asked", fails="nothing")
+
+    def test_list_counts_by_place(self):
+        self.invite()
+        self.invite("Ben")
+        self.mark("asked")
+        self.assertEqual(self.run_tool("invites")["by_place"], {"forum": {"asked": 1, "to_ask": 1}})
+
+
+ISSUES = [
+    {"author": {"login": "ana"}, "title": "Export fails", "body": "I lost two hours of work.", "createdAt": "2026-12-01T10:00:00Z", "url": "u/1"},
+    {"author": {"login": "ana"}, "title": "Export again", "body": "It failed again today.", "createdAt": "2026-12-03T10:00:00Z", "url": "u/2"},
+    {"author": {"login": "ben"}, "title": "Same here", "body": "> I lost two hours of work.\nMe too, I went back to Excel.", "createdAt": "2026-12-02T10:00:00Z", "url": "u/3"},
+    {"author": {"login": "owner"}, "title": "Plan", "body": "I will fix the export.", "createdAt": "2026-12-04T10:00:00Z", "url": "u/4"},
+]
+
+
+class Feedback(Case):
+    def load(self, rows=ISSUES, *extra, **kw):
+        args = ["--source", "github", "--text", "title", "body", "--author", "author.login", "--date", "createdAt", "--ref", "url", "--skip-author", "@Owner"]
+        return self.run_tool("feedback-add", "-", *(extra or args), stdin=rows if isinstance(rows, str) else json.dumps(rows), **kw)
+
+    def theme(self, *evidence, **kw):
+        return self.run_tool("theme-add", "-", "--text", "export loses work", stdin=json.dumps(
+            [{"item": i, "quote": q, "kind": "did"} for i, q in evidence]), **kw)
+
+    def test_import_skips_own_messages_and_repeats(self):
+        r = self.load()
+        self.assertEqual((r["added"], r["authors"], r["skipped"]["skipped_author"]), (3, 2, 1))
+        r = self.load()
+        self.assertEqual((r["added"], r["skipped"]["already_saved"]), (0, 3))
+
+    def test_counts_authors_not_messages(self):
+        self.load()
+        t = self.theme(("R1", "I lost two hours of work."), ("R2", "It failed again today."), ("R3", "I went back to Excel"))["saved"]
+        self.assertEqual((t["count"], t["messages"], t["most_from_one_author"]), ("2 of 2 known authors", 3, 2))
+        self.assertEqual(t["dates"], ["2026-12-01", "2026-12-03"])
+
+    def test_two_quotes_from_one_message_count_once(self):
+        self.load()
+        t = self.theme(("R1", "Export fails"), ("R1", "I lost two hours"))["saved"]
+        self.assertEqual((t["messages"], len(t["evidence"])), (1, 2))
+
+    def test_quoted_reply_is_not_the_authors(self):
+        self.load()
+        r = self.theme(("R1", "I lost two hours of work."), ("R3", "I lost two hours of work."))
+        self.assertIsNone(r["saved"])
+        self.assertEqual([x["item"] for x in r["refused"]], ["R3"])
+        self.assertIn("someone other than the author", r["refused"][0]["reason"])
+        self.assertEqual(self.run_tool("themes")["themes"], [])
+
+    def test_changed_or_joined_quote_is_refused(self):
+        self.load()
+        for q in ("I lost three hours of work.", "Export fails I lost two hours", "Export fails ... I lost two hours"):
+            self.assertIsNone(self.theme(("R1", q))["saved"], q)
+        self.theme(("R9", "anything"), fails="no message R9")
+
+    def test_messages_without_author_are_not_people(self):
+        rows = "stars,review\n1,Crashes daily\n1,Crashes daily\n"
+        r = self.load(rows, "--source", "store", "--text", "review")
+        self.assertEqual((r["added"], r["authors"], r["without_author"]), (2, 0, 2))
+        t = self.theme(("R1", "Crashes daily"), ("R2", "Crashes daily"))["saved"]
+        self.assertEqual((t["count"], t["messages_without_author"]), ("0 of 0 known authors", 2))
+
+    def test_csv_with_line_breaks_and_chinese(self):
+        self.load('用户,内容\r\n小林,"导出失败。\r\n\r\n我花了三个小时重做。"\r\n', "--source", "客服", "--text", "内容", "--author", "用户")
+        self.assertIsNotNone(self.theme(("R1", "我花了三个小时重做"))["saved"])
+
+    def test_names_and_emails_are_not_stored(self):
+        self.load([{"who": "Ana Kovač", "text": "Write to ana@example.co.uk or +49 170 1234567"}], "--source", "mail", "--text", "text", "--author", "who")
+        stored = (self.home / "feedback.json").read_text(encoding="utf-8")
+        self.assertNotIn("Kova", stored)
+        self.assertNotIn("example", stored)
+        self.assertIn("[email]", stored)
+
+    def test_phone_number_is_reported(self):
+        r = self.load([{"text": "call +49 170 1234567"}, {"text": "it crashed"}], "--source", "mail", "--text", "text")
+        self.assertEqual(r["may_hold_a_phone_number"], ["R1"])
+
+    def test_numbers_in_logs_are_not_phone_numbers(self):
+        rows = [{"text": t} for t in ("2026-12-28 10:15:33 error", "https://x.test/runs/52064226353", "build 1234567890123", "id=01234567890", "我的手机 13812345678")]
+        r = self.load(rows, "--source", "x", "--text", "text")
+        self.assertEqual(r["may_hold_a_phone_number"], ["R5"])
+
+    def test_issue_template_is_not_the_authors(self):
+        self.load([{"text": "<!-- Describe the\nbug clearly -->\nIt crashed."}, {"text": "<!-- only the template -->"}], "--source", "x", "--text", "text")
+        items = self.run_tool("feedback")["items"]
+        self.assertEqual([i["lines"] for i in items], [["It crashed."]])
+
+    def test_remove_author_marks_themes_and_blocks_import(self):
+        self.load()
+        self.theme(("R1", "I lost two hours of work."), ("R3", "I went back to Excel"))
+        self.run_tool("feedback-remove", "A1", fails="--yes")
+        r = self.run_tool("feedback-remove", "A1", "--yes")
+        self.assertEqual((r["messages"], r["themes_to_review"]), (2, ["T1"]))
+        self.assertNotIn("two hours of work.\"]", json.dumps(self.run_tool("feedback")["items"][0]["lines"][0]))
+        self.assertEqual(self.run_tool("themes")["themes"][0]["count"], "1 of 1 known authors")
+        self.assertEqual(self.load()["skipped"]["removed_author"], 2)
+
+    def test_paging_and_wrong_column(self):
+        self.load()
+        self.assertEqual(self.run_tool("feedback", "--limit", 2)["next_start"], 3)
+        self.assertIsNone(self.run_tool("feedback", "--start", 3)["next_start"])
+        self.load(ISSUES, "--source", "x", "--text", "message", fails="columns: author, title")
+
+    def test_replace_theme_and_draft_check(self):
+        self.load()
+        self.theme(("R1", "Export fails"))
+        self.run_tool("theme-add", "-", "--text", "new", "--replaces", "T1", stdin='[{"item": "R1", "quote": "Export fails", "kind": "did"}]')
+        r = self.run_tool("themes")
+        self.assertEqual(([t["id"] for t in r["themes"]], r["in_no_theme"]), (["T2"], ["R2", "R3"]))
+        r = self.run_tool("quote-check", "-", "--feedback", stdin="Export fails\nExport works\n")
+        self.assertEqual([bool(q["found"]) for q in r["quotes"]], [True, False])
+
+    def test_feedback_does_not_mix_with_interviews(self):
+        self.load()
+        self.assertEqual(self.run_tool("findings")["people"], 0)
 
 
 if __name__ == "__main__":
