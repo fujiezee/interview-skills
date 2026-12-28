@@ -7,8 +7,8 @@ English | [简体中文](README.zh-CN.md)
   <img src="assets/hero-light.png" alt="What did they really say? A quote found in the transcript is kept, an invented one is refused. In a made-up example 2 of 5 people did it, 3 were needed, so the idea did not hold up.">
 </picture>
 
-Agent skills for customer interviews. They help you ask without leading, take
-exact quotes, and find out whether your idea holds up.
+Agent skills for customer interviews and feedback. They help you ask without
+leading, take exact quotes, and find out whether your idea holds up.
 
 ```text
 /plugin marketplace add fujiezee/interview-skills
@@ -30,14 +30,17 @@ Try it on made-up interviews: `python3 examples/demo.py`.
 | Skill | Ask it to |
 |---|---|
 | `interview-plan` | Set what would prove you wrong, write questions, and check the ones you have |
+| `interview-recruit` | Decide who fits, write a personal invitation for you to send, and keep a list that respects a no |
 | `interview-notes` | Turn one transcript into exact quotes, sorted by what people did and what they only said |
 | `interview-findings` | Count people across interviews and judge whether the idea held up |
+| `interview-feedback` | Sort GitHub issues, reviews, or support messages into themes, counted by people |
 
 ## How quotes are checked
 
 AI tools can invent quotes. Here a script compares each one with the transcript
 before it is saved. It refuses a quote when a word was changed, when two
-passages were joined, or when someone other than the participant said it.
+passages were joined, or when someone other than the participant said it. In
+written feedback, a passage quoted from another message does not count either.
 Differences in spacing, capitals, and quote marks are ignored, and the original
 text is what gets saved.
 
@@ -46,8 +49,8 @@ answer around each quote, so that you can look.
 
 ## What it will not do
 
-Play your customers. Improve a quote. Contact people. Turn 4 of 5 people into
-80% of a market. Leave out the ones who said no.
+Play your customers. Improve a quote. Send messages or collect addresses. Turn 4
+of 5 people into 80% of a market. Leave out the ones who said no.
 
 ## Other ways to install
 
@@ -78,10 +81,17 @@ not legal advice.
 If someone withdraws, `remove` deletes their transcript and quotes and marks the
 findings that used them. It cannot delete your original file or other copies.
 
+When someone turns down an invitation, their name is deleted. A fingerprint stays,
+so that the same name cannot be added again. In written feedback, authors are kept
+as `A1`, `A2`, and email addresses are removed; names inside a message are not.
+
 ## What it knows, and what it does not
 
 - Transcripts need a name in front of each speaker's lines. It does not
   transcribe audio.
+- Written feedback comes as CSV or JSON. Without a column for the author, it can
+  count messages but not people. Someone who writes in two places counts twice.
+- The advice on finding people is our own, not a published standard.
 - A handful of interviews shows what those people did. It does not show how
   common it is.
 - It is new. The tool is tested, but the [cases](evals) that check how an agent
@@ -104,7 +114,7 @@ findings that used them. It cannot delete your original file or other copies.
 ```bash
 python3 tools/sync.py                    # after editing shared/
 python3 -m unittest discover -s tests
-python3 evals/run.py notes               # also: triggers, findings, questions, safety; uses your Claude account
+python3 evals/run.py notes               # also: triggers, findings, feedback, questions, safety; uses your Claude account
 python3 tools/render_images.py           # redraw the images, needs Chrome
 ```
 

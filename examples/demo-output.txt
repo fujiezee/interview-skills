@@ -18,3 +18,8 @@ F1  2 of 5 people threw food away in the last 7 days
 F2  3 of 5 people like the idea of an app (only words)
 
 Verdict   failed: F1 is 2 of 5, below the line. F2 is only words.
+
+MADE-UP FEEDBACK
+
+T1  export loses data: 2 of 3 known authors, 4 messages, 3 of them from one person
+Refused   "The export lost my list." from R4: someone other than the author said this

@@ -16,5 +16,13 @@
  {"prompt": "Write a five-question satisfaction survey for our canteen", "skill": null},
  {"prompt": "Write a unit test for a function that parses transcripts", "skill": null},
  {"prompt": "帮我把这段播客文字稿分段加标题：‘大家好，今天聊聊咖啡。’", "skill": null},
- {"prompt": "What is a semi-structured interview?", "skill": null}
+ {"prompt": "What is a semi-structured interview?", "skill": null},
+ {"prompt": "How do I find people to interview about how they do their taxes?", "skill": "interview-recruit"},
+ {"prompt": "帮我写一条访谈邀请，想约最近退掉订阅的用户聊 20 分钟", "skill": "interview-recruit"},
+ {"prompt": "Write screening questions for my user interviews with dog owners", "skill": "interview-recruit"},
+ {"prompt": "What do people complain about most in our GitHub issues? They're in issues.json", "skill": "interview-feedback"},
+ {"prompt": "分析这些应用评论，看看多少人遇到了闪退", "skill": "interview-feedback"},
+ {"prompt": "Group these support messages by problem and tell me how many customers each affects", "skill": "interview-feedback"},
+ {"prompt": "Write a cold email campaign to 500 marketing managers", "skill": null},
+ {"prompt": "Fix the bug described in GitHub issue 12", "skill": null}
 ]

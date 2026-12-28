@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""From the plan to a conclusion that goes against the idea. All interviews are made up.
+"""From the plan to a conclusion that goes against the idea, and a look at written
+feedback. All interviews and messages are made up.
 
   python3 examples/demo.py
 """
@@ -51,3 +52,13 @@ with tempfile.TemporaryDirectory() as folder:
         print(f"{f['id']}  {f['count']} {f['text']}" + (" (only words)" if f["only_words"] else ""))
     end = run("conclude", plan, "--verdict", "failed", "--reason", "F1 is 2 of 5, below the line. F2 is only words.", "--findings", "F1", "F2", "--approved")
     print(f"\nVerdict   {end['verdict']}: {end['reason']}")
+
+    print("\nMADE-UP FEEDBACK\n")
+    messages = [{"who": "ana", "text": "The export lost my list."}, {"who": "ana", "text": "Export broke again!"}, {"who": "ana", "text": "Still no fix for export?"},
+                {"who": "ben", "text": "> The export lost my list.\nSame for me, I typed it all again."}, {"who": "eve", "text": "Please add a dark mode."}]
+    run("feedback-add", "-", "--source", "forum", "--text", "text", "--author", "who", stdin=json.dumps(messages))
+    quotes = (("R1", "The export lost my list."), ("R2", "Export broke again!"), ("R3", "Still no fix for export?"), ("R4", "I typed it all again"))
+    t = run("theme-add", "-", "--text", "export loses data", stdin=json.dumps([{"item": i, "quote": q, "kind": "did"} for i, q in quotes]))["saved"]
+    print(f"{t['id']}  {t['text']}: {t['count']}, {t['messages']} messages, {t['most_from_one_author']} of them from one person")
+    bad = run("theme-add", "-", "--text", "x", stdin=json.dumps([{"item": "R4", "quote": "The export lost my list.", "kind": "did"}]))["refused"][0]
+    print(f"Refused   \"{bad['quote']}\" from {bad['item']}: {bad['reason']}")

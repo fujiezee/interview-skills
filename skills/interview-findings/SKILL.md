@@ -1,6 +1,6 @@
 ---
 name: interview-findings
-description: "Combine several customer or user interviews into findings counted by people, with evidence for and against, and judge whether the idea held up, failed, or needs more evidence. Use for \"what do my interviews show\", \"find patterns across these user interviews\", \"did we validate the problem\", \"summarise our customer research\", \"汇总这几份用户访谈\", \"访谈结论是什么\", \"用户需求验证了吗\". Not for one transcript (interview-notes), survey statistics, app reviews, or hiring decisions."
+description: "Combine several customer or user interviews into findings counted by people, with evidence for and against, and judge whether the idea held up, failed, or needs more evidence. Use for \"what do my interviews show\", \"find patterns across these user interviews\", \"did we validate the problem\", \"summarise our customer research\", \"汇总这几份用户访谈\", \"访谈结论是什么\", \"用户需求验证了吗\". Not for one transcript (interview-notes), app reviews and other written feedback (interview-feedback), survey statistics, or hiring decisions."
 ---
 
 # Interview Findings

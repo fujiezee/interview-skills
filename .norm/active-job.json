@@ -1,6 +1,6 @@
 {
-  "featureDirectory": ".norm/specs/001-interview-evidence",
-  "feature": "001-interview-evidence",
-  "branch": "feat/interview-evidence",
+  "featureDirectory": ".norm/specs/002-recruit-and-feedback",
+  "feature": "002-recruit-and-feedback",
+  "branch": "feat/recruit-and-feedback",
   "source": "norm-do"
 }
