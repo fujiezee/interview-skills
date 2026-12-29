@@ -85,6 +85,7 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 - [x-skills](https://github.com/fujiezee/x-skills)：发 X（Twitter）之前先预测，再看真实数据，留下对你账号有效的做法。
 - [reddit-skills](https://github.com/fujiezee/reddit-skills)：在 Reddit 发帖前先查社区规则，并从被删的帖子里学习。
 - [xiaohongshu-skills](https://github.com/fujiezee/xiaohongshu-skills)：把真实经历写成小红书笔记，再从自己的数据里学习。
+- [appstore-skills](https://github.com/fujiezee/appstore-skills)：提交前对照苹果审核指南检查 App，被拒后写出引用准确的回复。
 
 ## 开发
 
