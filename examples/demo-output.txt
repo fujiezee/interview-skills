@@ -19,6 +19,11 @@ F2  3 of 5 people like the idea of an app (only words)
 
 Verdict   failed: F1 is 2 of 5, below the line. F2 is only words.
 
+MADE-UP OPINIONS ABOUT A TOOL
+
+T1  good: 1 used, 1 polite, 1 selling; A1 also in T2
+T2  account risk: 1 used; A1 also in T1
+
 MADE-UP FEEDBACK
 
 T1  export loses data: 2 of 3 known authors, 4 messages, 3 of them from one person

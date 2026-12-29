@@ -32,10 +32,11 @@
 | `interview-notes` | 从一份记录里提取原话，分清哪些是做过的，哪些只是说说 |
 | `interview-findings` | 汇总多场访谈，按人数统计，判断想法是否成立 |
 | `interview-feedback` | 把 GitHub issue、评论或客服消息归成几类问题，按人数统计 |
+| `interview-opinions` | 根据你收集的帖子，弄清大家到底怎么评价一个产品 |
 
 ## 引文怎么核对
 
-AI 工具可能会编造引文。在这里，每句引文保存之前，都由程序和原文比对。改了字、拼接了两段话，或者不是受访者本人说的，都会被拒绝。书面反馈里引用别人的话，也不算作者本人说的。空格、大小写和引号样式的差别会忽略，保存的始终是原文。
+AI 工具可能会编造引文。在这里，每句引文保存之前，都由程序和原文比对。改了字、拼接了两段话，或者不是受访者本人说的，都会被拒绝。书面反馈里引用别人的话，也不算作者本人说的。空格、大小写和引号样式的差别会忽略，保存的始终是原文。书面消息里特别短的引文必须是完整的一小句，免得从“不好用”里截出“好用”。
 
 程序判断不了引文选得公不公平。它会附上这句话前后的完整回答，方便你自己看。
 
@@ -72,6 +73,7 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 ## 它知道什么，不知道什么
 
 - 访谈记录里，每个人说的话前面要有名字。它不做录音转写。
+- `interview-opinions` 不负责收集帖子。它会区分真正用过的人、客气话和推销，但这一步靠 agent 判断。
 - 书面反馈支持 CSV 和 JSON。没有作者这一列时，只能数消息，不能数人。同一个人在两个地方留言，会算成两个人。
 - 找人的建议是我们自己的做法，不是公开标准。
 - 几场访谈只能说明这几个人做过什么，说明不了有多普遍。
@@ -89,7 +91,7 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 ```bash
 python3 tools/sync.py                    # 改过 shared/ 之后运行
 python3 -m unittest discover -s tests
-python3 evals/run.py notes               # 还有 triggers、findings、feedback、questions、safety；会用你的 Claude 账号
+python3 evals/run.py notes               # 还有 triggers、findings、feedback、opinions、questions、safety；会用你的 Claude 账号
 python3 tools/render_images.py           # 重新画图，需要 Chrome
 ```
 

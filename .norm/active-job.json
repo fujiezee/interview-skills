@@ -1,6 +1,6 @@
 {
-  "featureDirectory": ".norm/specs/002-recruit-and-feedback",
-  "feature": "002-recruit-and-feedback",
-  "branch": "feat/recruit-and-feedback",
+  "featureDirectory": ".norm/specs/003-opinions",
+  "feature": "003-opinions",
+  "branch": "feat/opinions",
   "source": "norm-do"
 }
