@@ -380,8 +380,9 @@ def describe_theme(theme: dict, book: dict) -> dict:
     used = [items[i] for i in dict.fromkeys(e["item"] for e in theme["evidence"])]
     known = sorted({i["author"] for i in used if i["author"]}, key=lambda x: int(x[1:]))
     dates = sorted(i["date"] for i in used if i["date"])
+    used_it = {items[e["item"]]["author"] for e in theme["evidence"] if e["kind"] == "used"} - {None}
     return {**{k: theme[k] for k in ("id", "text", "needs_review")},
-            "count": f"{len(known)} of {len({i['author'] for i in book['items'] if i['author']})} known authors",
+            "count": f"{len(used_it)} from their own use; {len(known)} known authors in all" if "about" in book else f"{len(known)} of {len({i['author'] for i in book['items'] if i['author']})} known authors",
             "authors": known, "messages": len(used), "messages_without_author": sum(not i["author"] for i in used),
             "most_from_one_author": max([sum(i["author"] == k for i in used) for k in known], default=0),
             "sources": sorted({i["source"] for i in used}), "dates": [dates[0], dates[-1]] if dates else [],
@@ -501,7 +502,7 @@ def cmd_quote_check(a):
 
 def cmd_finding_add(a):
     text = a.text.strip()
-    if not text or not a.for_:
+    if not text or not a.for_ + a.against:
         raise UserError("a finding needs a text and at least one piece of evidence")
     if set(a.for_) & set(a.against):
         raise UserError("the same evidence cannot be for and against")
@@ -653,7 +654,7 @@ def cmd_feedback_add(a):
                 if any(re.search(LOOSE_PHONE, line) for t in turns for _, line in t["lines"]):
                     phones.append(item["id"])
         save_json(feedback_path(a.about), book)
-    return {"added": len(added), "ids": [added[0]["id"], added[-1]["id"]] if added else [], "skipped": skipped,
+    return {"added": len(added), "first_id": added[0]["id"] if added else None, "last_id": added[-1]["id"] if added else None, "skipped": skipped,
             "authors": len({i["author"] for i in added if i["author"]}), "without_author": sum(not i["author"] for i in added),
             "may_hold_a_phone_number": phones, "same_text_from_different_authors": same_text(book)}
 

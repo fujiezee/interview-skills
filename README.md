@@ -99,8 +99,8 @@ as `A1`, `A2`, and email addresses are removed; names inside a message are not.
 - A handful of interviews shows what those people did. It does not show how
   common it is.
 - It is new. The tool is tested, but the [cases](evals) that check how an agent
-  follows the skills have not been run, and it has not been used on real
-  interviews.
+  follows the skills use made-up interviews: 91 of 92 passed. It has not been
+  used on real interviews.
 
 ## More skills
 

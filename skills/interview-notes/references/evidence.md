@@ -12,6 +12,9 @@ When a quote fits two kinds, take the weaker one: `praise`, then `would`, then
 `said`, then `did`, then `paid`. "I usually spend an hour" is `said`; "yesterday
 I spent an hour" is `did`.
 
+`did` is what the problem did to them. `paid` is what they spent on getting rid
+of it: "it took me three hours" is `did`, "I wrote a script for it" is `paid`.
+
 **Led answers.** If the question suggested the answer ("wouldn't it be great
 if..."), a yes to it is weak. Say which question led them.
 
