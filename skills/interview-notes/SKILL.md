@@ -7,6 +7,9 @@ description: "Turn one customer or user interview transcript into evidence with 
 
 Read `references/ground-rules.md` and `references/evidence.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 1. **Before saving**, make sure the person knew about the recording if anything
    suggests otherwise. Ask the user to replace names and contact details, or
    offer to do it in a copy.

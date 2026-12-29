@@ -7,6 +7,9 @@ description: "Find out what people really say about a product, tool, or topic fr
 
 Read `references/ground-rules.md` and `references/opinions.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 1. **Get the posts from the user.** They paste or export them, or use a tool they
    already have. Each needs its text, and if possible an author, a date, and a
    link. Do not log in anywhere or get around a block. Without posts, say that

@@ -7,6 +7,9 @@ description: "Prepare customer or user interviews that test an idea: what would 
 
 Read `references/ground-rules.md` and `references/asking.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 ## A new plan
 
 1. **Write down the belief** as something that can be wrong: who has which

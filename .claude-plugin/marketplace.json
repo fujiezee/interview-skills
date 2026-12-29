@@ -12,7 +12,7 @@
       "name": "interview-skills",
       "source": "./",
       "description": "Six agent skills for customer interviews and feedback: plan what would prove you wrong, invite people, take exact, checked quotes, and count what holds across people.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT",
       "category": "productivity"
     }

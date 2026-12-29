@@ -7,6 +7,9 @@ description: "Find and invite people for customer or user interviews: who fits, 
 
 Read `references/ground-rules.md` and `references/recruiting.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 1. **Who fits.** Run `interviewbook.py review` and use the "who" of the open
    plan. Without one, ask what they want to learn and agree on two or three
    facts that can be checked, such as "sent an invoice in the last two weeks".

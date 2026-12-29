@@ -7,6 +7,9 @@ description: "Combine several customer or user interviews into findings counted 
 
 Read `references/ground-rules.md` and `references/evidence.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 1. **See what there is:** `interviewbook.py review` and `interviewbook.py evidence`.
    Transcripts that are not saved yet go through the steps of `interview-notes`
    first: save, then take evidence from each one. Do not work from summaries
