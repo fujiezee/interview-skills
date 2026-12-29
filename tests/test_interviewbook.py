@@ -234,11 +234,18 @@ class Repository(unittest.TestCase):
         script = (ROOT / "shared/scripts/interviewbook.py").read_text(encoding="utf-8")
         self.assertNotRegex(script, r"import (urllib|http|socket|requests|subprocess)")
 
+    def test_skills_say_where_the_script_is_and_it_stays_offline(self):
+        for skill in (ROOT / "skills").glob("*/SKILL.md"):
+            self.assertIn("`scripts/interviewbook.py`", skill.read_text(encoding="utf-8"), skill)
+            self.assertTrue((skill.parent / "scripts" / "interviewbook.py").is_file(), skill)
+        source = (ROOT / "shared" / "scripts" / "interviewbook.py").read_text(encoding="utf-8")
+        self.assertNotRegex(source, r"(?m)^\s*(?:import|from)\s+(?:urllib|http|socket|ssl|ftplib|smtplib|subprocess|asyncio)")
+
     def test_manifests_agree(self):
         load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
         claude, codex = load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json")
         market = load(".claude-plugin/marketplace.json")["plugins"][0]
-        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.3.0"})
+        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.3.1"})
         self.assertEqual({claude["name"], codex["name"], market["name"], load(".agents/plugins/marketplace.json")["plugins"][0]["name"]}, {"interview-skills"})
 
 

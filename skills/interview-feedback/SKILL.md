@@ -7,6 +7,9 @@ description: "Sort written user feedback, such as GitHub issues, app reviews, su
 
 Read `references/ground-rules.md` and `references/evidence.md`.
 
+`interviewbook.py` below is this skill's own `scripts/interviewbook.py`. It uses
+only Python's standard library and never connects to the network.
+
 1. **Import it.** Look at the columns first, then for example:
 
    ```bash
