@@ -24,5 +24,9 @@
  {"prompt": "分析这些应用评论，看看多少人遇到了闪退", "skill": "interview-feedback"},
  {"prompt": "Group these support messages by problem and tell me how many customers each affects", "skill": "interview-feedback"},
  {"prompt": "Write a cold email campaign to 500 marketing managers", "skill": null},
- {"prompt": "Fix the bug described in GitHub issue 12", "skill": null}
+ {"prompt": "Fix the bug described in GitHub issue 12", "skill": null},
+ {"prompt": "What do people really think of this note app? I saved 60 Reddit comments in posts.csv", "skill": "interview-opinions"},
+ {"prompt": "大家到底怎么评价这款耳机？我把小红书的评论都复制下来了", "skill": "interview-opinions"},
+ {"prompt": "Are these reviews of the course real experiences or just ads? They're in reviews.json", "skill": "interview-opinions"},
+ {"prompt": "Summarise this news article in three sentences", "skill": null}
 ]

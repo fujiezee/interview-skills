@@ -238,7 +238,7 @@ class Repository(unittest.TestCase):
         load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
         claude, codex = load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json")
         market = load(".claude-plugin/marketplace.json")["plugins"][0]
-        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.2.0"})
+        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.3.0"})
         self.assertEqual({claude["name"], codex["name"], market["name"], load(".agents/plugins/marketplace.json")["plugins"][0]["name"]}, {"interview-skills"})
 
 
@@ -393,6 +393,59 @@ class Feedback(Case):
     def test_feedback_does_not_mix_with_interviews(self):
         self.load()
         self.assertEqual(self.run_tool("findings")["people"], 0)
+
+
+class Opinions(Case):
+    ROWS = [("ana", "I use it every day and search works."), ("ana", "But my account got a warning."), ("ben", "不好用。"), ("cy", "好用"), ("dee", "Great project! We sell proxies."),
+            ("eve", "Best tool ever, try it at my-shop today"), ("fay", "best tool ever,  try it at my-shop today")]
+
+    def load(self, about="Tool X", rows=None):
+        return self.run_tool("feedback-add", "-", "--about", about, "--source", "forum", "--text", "text", "--author", "who",
+                             stdin=json.dumps([{"who": w, "text": t} for w, t in rows or self.ROWS]))
+
+    def theme(self, text, *evidence, **kw):
+        return self.run_tool("theme-add", "-", "--about", "tool  x", "--text", text, stdin=json.dumps([{"item": i, "quote": q, "kind": k} for i, q, k in evidence]), **kw)
+
+    def test_topics_and_own_feedback_do_not_mix(self):
+        self.load()
+        self.load("Tool Y", [("ana", "It is fine for me.")])
+        self.assertEqual(self.run_tool("feedback")["total"], 0)
+        self.assertEqual(self.run_tool("themes", "--about", "TOOL X")["known_authors"], 6)
+        self.assertEqual(self.run_tool("where")["about"], {"Tool X": 7, "Tool Y": 1})
+
+    def test_counts_by_how_they_know_and_shows_overlap(self):
+        self.load()
+        self.theme("works", ("R1", "search works", "used"), ("R4", "好用", "used"), ("R5", "Great project!", "selling"))
+        self.theme("account risk", ("R2", "my account got a warning", "used"))
+        works, risk = self.run_tool("themes", "--about", "Tool X")["themes"]
+        self.assertEqual({k: v for k, v in works["authors_by_kind"].items() if v}, {"used": 2, "selling": 1})
+        self.assertEqual((works["authors_also_in"], risk["authors_also_in"]), ({"T2": ["A1"]}, {"T1": ["A1"]}))
+
+    def test_short_quote_must_be_a_whole_clause(self):
+        self.load()
+        self.assertIn("whole clause", self.theme("good", ("R3", "好用", "used"))["refused"][0]["reason"])
+        self.assertIsNotNone(self.theme("good", ("R4", "好用", "used"))["saved"])
+        self.assertIsNotNone(self.theme("bad", ("R3", "不好用", "used"))["saved"])
+
+    def test_single_word_cannot_lose_its_not(self):
+        self.load(rows=[("ana", "It is not good."), ("ben", "Good. I use it.")])
+        self.assertIsNone(self.theme("good", ("R1", "good", "used"))["saved"])
+        self.assertIsNotNone(self.theme("good", ("R2", "Good", "used"))["saved"])
+
+    def test_same_text_from_different_authors_is_reported(self):
+        self.assertEqual(self.load()["same_text_from_different_authors"], [["R6", "R7"]])
+
+    def test_kinds_differ_from_interviews(self):
+        self.load()
+        self.theme("x", ("R1", "search works", "did"), fails="used, checked, heard")
+
+    def test_quote_check_and_removal_stay_in_the_topic(self):
+        self.load()
+        self.run_tool("feedback-add", "-", "--source", "forum", "--text", "t", "--author", "w", stdin='[{"w": "ana", "t": "my own user"}]')
+        self.assertTrue(self.run_tool("quote-check", "-", "--about", "Tool X", stdin="search works")["all_found"])
+        self.run_tool("feedback-remove", "A1", "--yes", "--about", "Tool X")
+        self.assertEqual(self.run_tool("feedback")["total"], 1)
+        self.assertEqual(self.run_tool("feedback", "--about", "Tool X")["total"], 5)
 
 
 if __name__ == "__main__":

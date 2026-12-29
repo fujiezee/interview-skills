@@ -1,6 +1,6 @@
 ---
 name: interview-feedback
-description: "Sort written user feedback, such as GitHub issues, app reviews, support messages, or survey comments, into themes counted by people, with exact, checked quotes. Use for \"what do our GitHub issues complain about\", \"analyse these app reviews\", \"group this customer feedback\", \"which request comes from the most users\", \"整理用户反馈\", \"分析这些应用评论\", \"客服消息里大家都在抱怨什么\". Not for interview transcripts (interview-notes, interview-findings), fixing one bug, code review feedback, or replying to customers."
+description: "Sort written user feedback, such as GitHub issues, app reviews, support messages, or survey comments, into themes counted by people, with exact, checked quotes. Use for \"what do our GitHub issues complain about\", \"analyse these app reviews\", \"group this customer feedback\", \"which request comes from the most users\", \"整理用户反馈\", \"分析这些应用评论\", \"客服消息里大家都在抱怨什么\". Not for interview transcripts (interview-notes, interview-findings), what the public says about a product (interview-opinions), fixing one bug, code review feedback, or replying to customers."
 ---
 
 # Interview Feedback

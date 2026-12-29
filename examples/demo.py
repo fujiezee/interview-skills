@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""From the plan to a conclusion that goes against the idea, and a look at written
-feedback. All interviews and messages are made up.
+"""From the plan to a conclusion that goes against the idea, and a look at public
+opinions and written feedback. All interviews and messages are made up.
 
   python3 examples/demo.py
 """
@@ -52,6 +52,17 @@ with tempfile.TemporaryDirectory() as folder:
         print(f"{f['id']}  {f['count']} {f['text']}" + (" (only words)" if f["only_words"] else ""))
     end = run("conclude", plan, "--verdict", "failed", "--reason", "F1 is 2 of 5, below the line. F2 is only words.", "--findings", "F1", "F2", "--approved")
     print(f"\nVerdict   {end['verdict']}: {end['reason']}")
+
+    print("\nMADE-UP OPINIONS ABOUT A TOOL\n")
+    posts = [{"who": "ana", "text": "Use it daily, search is solid."}, {"who": "ana", "text": "Got an account warning after two days."},
+             {"who": "ben", "text": "Great project!"}, {"who": "cy", "text": "Great project! Try our proxies."}]
+    run("feedback-add", "-", "--about", "Tool X", "--source", "forum", "--text", "text", "--author", "who", stdin=json.dumps(posts))
+    for text, quotes in (("good", (("R1", "search is solid", "used"), ("R3", "Great project!", "polite"), ("R4", "Great project!", "selling"))),
+                         ("account risk", (("R2", "Got an account warning", "used"),))):
+        run("theme-add", "-", "--about", "Tool X", "--text", text, stdin=json.dumps([{"item": i, "quote": q, "kind": k} for i, q, k in quotes]))
+    for t in run("themes", "--about", "Tool X")["themes"]:
+        kinds = ", ".join(f"{n} {k}" for k, n in t["authors_by_kind"].items() if n)
+        print(f"{t['id']}  {t['text']}: {kinds}" + "".join(f"; {', '.join(a)} also in {o}" for o, a in t["authors_also_in"].items()))
 
     print("\nMADE-UP FEEDBACK\n")
     messages = [{"who": "ana", "text": "The export lost my list."}, {"who": "ana", "text": "Export broke again!"}, {"who": "ana", "text": "Still no fix for export?"},

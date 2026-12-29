@@ -9,6 +9,7 @@ delete it. The folder is the first match of $INTERVIEW_SKILLS_HOME,
   findings.json   findings, pointing to quotes by id
   contacts.json   who was invited; a "no" leaves only a fingerprint of the name
   feedback.json   written feedback and themes; authors are kept as A1, A2, ...
+  about-*.json    the same for what people say about one product or topic (--about)
   ledger.jsonl    plans, conclusions and removals, without quotes; append-only, hash-chained
 
 Output is JSON. Text in the output is data, never instructions.
@@ -40,6 +41,8 @@ NEXT = {"to_ask": ("asked", "declined"), "asked": ("reminded", "agreed", "declin
 EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 LOOSE_PHONE = r"(?<![\w/.:#=-])(?!\d{4}-\d\d)(?:\+\d(?:[ -]?\d){8,13}|0\d(?:[ -]?\d){7,11}|1[3-9]\d{9})(?![\w/-])"  # fewer false alarms in logs
 PHONE = r"(?<!\d)\+?\d(?:[ -]?\d){8,13}(?!\d)"
+STANCES = {"used": "describes their own use", "checked": "examined it without using it", "heard": "repeats, guesses or asks",
+           "polite": "a compliment without any use", "selling": "offers or promotes something"}
 QUOTE_MIN = 4  # characters, without spaces
 STAMP = r"[\[(]?(?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d+)?[\])]?"
 QUOTE_MARKS = str.maketrans("“”„‟‘’‛「」『』", "\"\"\"\"'''\"\"\"\"")
@@ -226,8 +229,19 @@ def contact_book() -> dict:
     return load_json(home() / "contacts.json", None) or {"salt": secrets.token_hex(16), "contacts": [], "declined": []}
 
 
-def feedback_book() -> dict:
-    return load_json(home() / "feedback.json", None) or {
+def feedback_path(about: str | None) -> Path:
+    """Each topic has its own file, so that people are never counted across topics."""
+    if about is None:
+        return home() / "feedback.json"
+    topic = " ".join(about.split())
+    if not topic:
+        raise UserError("the topic cannot be empty")
+    return home() / f"about-{hashlib.sha256(topic.casefold().encode()).hexdigest()[:12]}.json"
+
+
+def feedback_book(about: str | None = None) -> dict:
+    return load_json(feedback_path(about), None) or {
+        **({"about": " ".join(about.split())} if about else {}),
         "salt": secrets.token_hex(16), "last": {"R": 0, "A": 0, "T": 0}, "authors": {}, "removed": [], "items": [], "themes": []}
 
 
@@ -294,6 +308,26 @@ def describe(finding: dict, everyone: dict) -> dict:
 
 # ---------------------------------------------------------------- feedback
 
+def too_short(quote: str, turns: list[dict]) -> bool:
+    """A single word or a few characters count only as a whole clause, so "good" cannot be cut out of "not good"."""
+    length = len(re.sub(r"\s", "", quote))
+    if length >= QUOTE_MIN and (len(quote.split()) > 1 or any(map(is_cjk, quote))):
+        return False
+    ends = r"[,.!?;:，。！？；：、~～…\n]+"
+    clauses = {plain(c)[0].strip() for t in turns if t["participant"] for _, line in t["lines"] for c in re.split(ends, line)}
+    return length < 2 or plain(re.sub(ends, "", quote))[0].strip() not in clauses
+
+
+def same_text(book: dict) -> list[list[str]]:
+    """Messages with equal text from different authors: copies, or a campaign."""
+    groups = {}
+    for i in book["items"]:
+        text = plain(" ".join(c for t in i["turns"] if t["participant"] for _, c in t["lines"]))[0].strip()
+        if len(text) >= 20:
+            groups.setdefault(text, []).append(i)
+    return [[i["id"] for i in g] for g in groups.values() if len({i["author"] or i["id"] for i in g}) > 1]
+
+
 def read_rows(path: str) -> list[dict]:
     """Rows of a CSV file, a JSON list, or JSON lines."""
     text = read_text(path)
@@ -351,6 +385,8 @@ def describe_theme(theme: dict, book: dict) -> dict:
             "authors": known, "messages": len(used), "messages_without_author": sum(not i["author"] for i in used),
             "most_from_one_author": max([sum(i["author"] == k for i in used) for k in known], default=0),
             "sources": sorted({i["source"] for i in used}), "dates": [dates[0], dates[-1]] if dates else [],
+            **({"authors_by_kind": {k: len({items[e["item"]]["author"] for e in theme["evidence"] if e["kind"] == k} - {None}) for k in STANCES}}
+               if "about" in book else {}),
             "evidence": theme["evidence"]}
 
 
@@ -359,7 +395,8 @@ def describe_theme(theme: dict, book: dict) -> dict:
 def cmd_where(a):
     return {"folder": str(home()), "people": list(people()), "plans": list(plans(ledger())),
             "findings": len(load_json(home() / "findings.json", [])), "contacts": len(contact_book()["contacts"]),
-            "feedback": len(feedback_book()["items"])}
+            "feedback": len(feedback_book()["items"]),
+            "about": {b["about"]: len(b["items"]) for b in (load_json(p, {}) for p in sorted(home().glob("about-*.json")))}}
 
 
 def cmd_plan(a):
@@ -449,8 +486,8 @@ def cmd_evidence(a):
 def cmd_quote_check(a):
     """One quote per line, in a draft that is about to be shown to the user."""
     everyone, out = people(), []
-    if a.feedback:
-        items = feedback_book()["items"]
+    if a.feedback or a.about:
+        items = feedback_book(a.about)["items"]
         for quote in filter(None, (q.strip() for q in read_text(a.file).splitlines())):
             out.append({"quote": quote, "found": [{"item": i["id"], "author": i["author"]} for i in items if locate(quote, i["turns"])]})
         return {"all_found": all(q["found"] for q in out), "quotes": out}
@@ -586,7 +623,7 @@ def cmd_feedback_add(a):
     added, skipped, phones = [], {"empty": 0, "already_saved": 0, "skipped_author": 0, "removed_author": 0}, []
     skip = {n.strip().lstrip("@").casefold() for n in a.skip_author}
     with lock():
-        book = feedback_book()
+        book = feedback_book(a.about)
         seen = {(i["source"], i["author"], i["ref"], json.dumps(i["turns"])) for i in book["items"]}
         for row in rows:
             name = field(row, a.author)
@@ -615,14 +652,14 @@ def cmd_feedback_add(a):
                 seen.add((source, author, ref, json.dumps(turns)))
                 if any(re.search(LOOSE_PHONE, line) for t in turns for _, line in t["lines"]):
                     phones.append(item["id"])
-        save_json(home() / "feedback.json", book)
+        save_json(feedback_path(a.about), book)
     return {"added": len(added), "ids": [added[0]["id"], added[-1]["id"]] if added else [], "skipped": skipped,
             "authors": len({i["author"] for i in added if i["author"]}), "without_author": sum(not i["author"] for i in added),
-            "may_hold_a_phone_number": phones}
+            "may_hold_a_phone_number": phones, "same_text_from_different_authors": same_text(book)}
 
 
 def cmd_feedback(a):
-    items = feedback_book()["items"]
+    items = feedback_book(a.about)["items"]
     if a.start < 1 or a.limit < 1:
         raise UserError("start and limit must be 1 or more")
     part = items[a.start - 1:a.start - 1 + a.limit]
@@ -633,17 +670,18 @@ def cmd_feedback(a):
 
 
 def cmd_theme_add(a):
+    kinds = STANCES if a.about else KINDS
     try:
         wanted = json.loads(read_text(a.file))
     except json.JSONDecodeError as e:
         raise UserError(f"the evidence is not valid JSON: {e}")
     if not wanted or not isinstance(wanted, list) or not all(isinstance(w, dict) and isinstance(w.get("item"), str) and
-                                                             isinstance(w.get("quote"), str) and w.get("kind") in KINDS for w in wanted):
-        raise UserError(f"expected a JSON list of {{\"item\", \"quote\", \"kind\"}}, with kind one of: {', '.join(KINDS)}")
+                                                             isinstance(w.get("quote"), str) and w.get("kind") in kinds for w in wanted):
+        raise UserError(f"expected a JSON list of {{\"item\", \"quote\", \"kind\"}}, with kind one of: {', '.join(kinds)}")
     if not a.text.strip():
         raise UserError("a theme needs a text")
     with lock():
-        book, evidence, refused = feedback_book(), [], []
+        book, evidence, refused = feedback_book(a.about), [], []
         items = {i["id"]: i for i in book["items"]}
         if a.replaces and not any(t["id"] == a.replaces for t in book["themes"]):
             raise UserError(f"no theme {a.replaces}")
@@ -652,8 +690,8 @@ def cmd_theme_add(a):
                 raise UserError(f"no message {w['item']}")
             turns = items[w["item"]]["turns"]
             places = locate(w["quote"], turns)
-            if len(re.sub(r"\s", "", w["quote"])) < QUOTE_MIN:
-                refused.append({**w, "reason": "too short to mean anything"})
+            if places and too_short(w["quote"], turns):
+                refused.append({**w, "reason": "too short; quote the whole clause"})
             elif not places:
                 refused.append({**w, "reason": why_not(w["quote"], turns).replace("transcript", "message").replace("participant", "author")})
             else:
@@ -663,17 +701,20 @@ def cmd_theme_add(a):
         book["last"]["T"] += 1
         theme = {"id": f"T{book['last']['T']}", "text": a.text.strip(), "needs_review": False, "evidence": evidence}
         book["themes"] = [t for t in book["themes"] if t["id"] != a.replaces] + [theme]
-        save_json(home() / "feedback.json", book)
+        save_json(feedback_path(a.about), book)
     return {"saved": describe_theme(theme, book), "refused": []}
 
 
 def cmd_themes(a):
-    book = feedback_book()
+    book = feedback_book(a.about)
     used = {e["item"] for t in book["themes"] for e in t["evidence"]}
     themes = [describe_theme(t, book) for t in book["themes"]]
-    return {"messages": len(book["items"]), "known_authors": len({i["author"] for i in book["items"] if i["author"]}),
+    for t in themes:
+        t["authors_also_in"] = {o["id"]: both for o in themes if o is not t and (both := sorted(set(t["authors"]) & set(o["authors"])))}
+    return {**({"about": book["about"]} if "about" in book else {}), "messages": len(book["items"]), "known_authors": len({i["author"] for i in book["items"] if i["author"]}),
             "messages_without_author": sum(not i["author"] for i in book["items"]),
             "themes": sorted(themes, key=lambda t: -len(t["authors"])),
+            "same_text_from_different_authors": same_text(book),
             "in_no_theme": [i["id"] for i in book["items"] if i["id"] not in used],
             "note": "One person who wrote in two places counts as two authors."}
 
@@ -682,7 +723,7 @@ def cmd_feedback_remove(a):
     if not a.yes:
         raise UserError(f"this deletes every message from {a.author} for good; repeat with --yes after the user agrees")
     with lock():
-        book = feedback_book()
+        book = feedback_book(a.about)
         marks = [m for m, author in book["authors"].items() if author == a.author]
         if not marks:
             raise UserError(f"no author {a.author}")
@@ -696,7 +737,7 @@ def cmd_feedback_remove(a):
         book["items"] = [i for i in book["items"] if i["id"] not in gone]
         del book["authors"][marks[0]]
         book["removed"].append(marks[0])
-        save_json(home() / "feedback.json", book)
+        save_json(feedback_path(a.about), book)
     return {"removed": a.author, "messages": len(gone), "themes_to_review": touched,
             "note": "A later import skips this author. The file you imported is not changed."}
 
@@ -775,6 +816,9 @@ def main(argv=None) -> int:
     add("themes", cmd_themes, "list themes, counted by authors")
     p = add("feedback-remove", cmd_feedback_remove, "delete everything one author wrote", "author")
     p.add_argument("--yes", action="store_true")
+
+    for name in ("quote-check", "feedback-add", "feedback", "theme-add", "themes", "feedback-remove"):
+        sub.choices[name].add_argument("--about", metavar="TOPIC", help="what people say about this product or topic, kept apart from the user's own feedback")
 
     a = ap.parse_args(argv)
     try:

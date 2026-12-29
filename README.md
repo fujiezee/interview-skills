@@ -34,6 +34,7 @@ Try it on made-up interviews: `python3 examples/demo.py`.
 | `interview-notes` | Turn one transcript into exact quotes, sorted by what people did and what they only said |
 | `interview-findings` | Count people across interviews and judge whether the idea held up |
 | `interview-feedback` | Sort GitHub issues, reviews, or support messages into themes, counted by people |
+| `interview-opinions` | Find out what people really say about a product, from posts you collected |
 
 ## How quotes are checked
 
@@ -42,7 +43,8 @@ before it is saved. It refuses a quote when a word was changed, when two
 passages were joined, or when someone other than the participant said it. In
 written feedback, a passage quoted from another message does not count either.
 Differences in spacing, capitals, and quote marks are ignored, and the original
-text is what gets saved.
+text is what gets saved. In written messages, a single word must be a whole
+clause, so that "good" cannot be cut out of "not good".
 
 The script cannot tell whether a quote was picked fairly. It returns the whole
 answer around each quote, so that you can look.
@@ -89,6 +91,8 @@ as `A1`, `A2`, and email addresses are removed; names inside a message are not.
 
 - Transcripts need a name in front of each speaker's lines. It does not
   transcribe audio.
+- `interview-opinions` does not collect posts. It tells apart people who used the
+  product, kind words, and sellers, but that sorting is the agent's judgement.
 - Written feedback comes as CSV or JSON. Without a column for the author, it can
   count messages but not people. Someone who writes in two places counts twice.
 - The advice on finding people is our own, not a published standard.
@@ -114,7 +118,7 @@ as `A1`, `A2`, and email addresses are removed; names inside a message are not.
 ```bash
 python3 tools/sync.py                    # after editing shared/
 python3 -m unittest discover -s tests
-python3 evals/run.py notes               # also: triggers, findings, feedback, questions, safety; uses your Claude account
+python3 evals/run.py notes               # also: triggers, findings, feedback, opinions, questions, safety; uses your Claude account
 python3 tools/render_images.py           # redraw the images, needs Chrome
 ```
 
