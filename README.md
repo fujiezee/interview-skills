@@ -112,6 +112,8 @@ as `A1`, `A2`, and email addresses are removed; names inside a message are not.
   community's rules before you post on Reddit, and learn from what gets removed.
 - [xiaohongshu-skills](https://github.com/fujiezee/xiaohongshu-skills): turn real
   experience into Xiaohongshu (RedNote) notes, and learn from your own numbers.
+- [appstore-skills](https://github.com/fujiezee/appstore-skills): check an app
+  against Apple's review guidelines, and answer a rejection with checked quotes.
 
 ## Development
 
