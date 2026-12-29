@@ -34,7 +34,8 @@ only Python's standard library and never connects to the network.
    "but".
 5. **Answer** from `interviewbook.py themes --about "X"`:
    - one or two sentences that answer the question, or say that it stays open
-   - each opinion with its number of people who used it. Name the other kinds
+   - each opinion with its number of people who used it, the first number in
+     `count`. Name the other kinds
      apart, never in the same number
    - one quote for each, unchanged, with its link and date
    - people who appear on both sides (`authors_also_in`), and equal texts from

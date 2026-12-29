@@ -178,6 +178,7 @@ class Findings(Case):
         self.run_tool("finding-add", "--text", "x", "--for", "P1-E9", fails="no evidence P1-E9")
         self.run_tool("finding-add", "--text", "x", "--for", "P1-E1", "--against", "P1-E1", fails="for and against")
         self.run_tool("finding-add", "--text", "x", fails="at least one")
+        self.assertEqual(self.run_tool("finding-add", "--text", "nobody pays", "--against", "P1-E1")["for"]["people"], [])
 
     def test_no_quotes_in_the_permanent_record(self):
         self.run_tool("finding-add", "--text", "costs money", "--for", "P1-E2")
@@ -245,7 +246,7 @@ class Repository(unittest.TestCase):
         load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
         claude, codex = load(".claude-plugin/plugin.json"), load(".codex-plugin/plugin.json")
         market = load(".claude-plugin/marketplace.json")["plugins"][0]
-        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.3.1"})
+        self.assertEqual({claude["version"], codex["version"], market["version"]}, {"0.3.2"})
         self.assertEqual({claude["name"], codex["name"], market["name"], load(".agents/plugins/marketplace.json")["plugins"][0]["name"]}, {"interview-skills"})
 
 
@@ -427,6 +428,11 @@ class Opinions(Case):
         works, risk = self.run_tool("themes", "--about", "Tool X")["themes"]
         self.assertEqual({k: v for k, v in works["authors_by_kind"].items() if v}, {"used": 2, "selling": 1})
         self.assertEqual((works["authors_also_in"], risk["authors_also_in"]), ({"T2": ["A1"]}, {"T1": ["A1"]}))
+
+    def test_headline_count_is_people_who_used_it(self):
+        self.load()
+        t = self.theme("works", ("R1", "search works", "used"), ("R5", "Great project!", "selling"))["saved"]
+        self.assertEqual(t["count"], "1 from their own use; 2 known authors in all")
 
     def test_short_quote_must_be_a_whole_clause(self):
         self.load()

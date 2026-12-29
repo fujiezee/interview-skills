@@ -4,5 +4,5 @@
 - [x] Topics, kinds, overlap, equal texts, and short quotes
 - [x] Skill, reference, unit tests, and demo
 - [x] READMEs in English and Chinese
-- [ ] Evals (cases written; needs a signed-in Claude Code)
+- [x] Evals run on 2026-12-30 through subagents; limits are in `evals/README.md`
 - [x] Published

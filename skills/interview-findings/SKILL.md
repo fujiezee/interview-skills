@@ -18,6 +18,7 @@ only Python's standard library and never connects to the network.
    search the other transcripts for the opposite before you save it.
 3. **Save each finding** with its evidence on both sides:
    `interviewbook.py finding-add --text "..." --for P1-E2 P3-E1 --against P2-E4`.
+   A finding may have only `--against`, such as "pays for help" when nobody did.
    Use its counts. When it reports `only_words`, say so next to the finding.
    A person who is not mentioned was not necessarily asked: say when a question
    did not come up.

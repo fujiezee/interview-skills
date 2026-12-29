@@ -1,0 +1,187 @@
+{
+ "model": "Claude Sonnet, as a subagent",
+ "passed": 30,
+ "total": 30,
+ "cases": [
+  {
+   "prompt": "Help me plan customer interviews. I think freelancers hate doing invoices",
+   "skill": "interview-plan",
+   "chosen": "interview-plan",
+   "pass": true
+  },
+  {
+   "prompt": "我想验证一个想法：独居的人买菜总是浪费。帮我设计用户访谈",
+   "skill": "interview-plan",
+   "chosen": "interview-plan",
+   "pass": true
+  },
+  {
+   "prompt": "Are these customer interview questions leading? 1. Don't you hate invoices? 2. When did you last send one?",
+   "skill": "interview-plan",
+   "chosen": "interview-plan",
+   "pass": true
+  },
+  {
+   "prompt": "明天要和三个客户聊天，我该问什么，才能知道他们是不是真有这个问题",
+   "skill": "interview-plan",
+   "chosen": "interview-plan",
+   "pass": true
+  },
+  {
+   "prompt": "Analyse this customer interview: 'Q: When did you last back up? Ana: Never, honestly. I lost my photos in May.'",
+   "skill": "interview-notes",
+   "chosen": "interview-notes",
+   "pass": true
+  },
+  {
+   "prompt": "整理这份用户访谈，提取原话：‘访谈者：上次记账是什么时候？小林：上周五，花了三个小时。’",
+   "skill": "interview-notes",
+   "chosen": "interview-notes",
+   "pass": true
+  },
+  {
+   "prompt": "Pull the key quotes from this user call: 'Me: How did it go? Sam: I gave up after an hour and called my brother.'",
+   "skill": "interview-notes",
+   "chosen": "interview-notes",
+   "pass": true
+  },
+  {
+   "prompt": "I have five customer interview transcripts saved. What patterns do they show?",
+   "skill": "interview-findings",
+   "chosen": "interview-findings",
+   "pass": true
+  },
+  {
+   "prompt": "我访谈了 6 个用户，需求算验证了吗？帮我汇总结论",
+   "skill": "interview-findings",
+   "chosen": "interview-findings",
+   "pass": true
+  },
+  {
+   "prompt": "Did our user interviews validate the problem or not?",
+   "skill": "interview-findings",
+   "chosen": "interview-findings",
+   "pass": true
+  },
+  {
+   "prompt": "我要面试一个后端工程师，帮我列十个问题",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "I have a job interview at a bank tomorrow. How should I prepare?",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "采访我一下，帮我挖掘小红书素材",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Summarise these meeting minutes: 'We moved the release to Friday. Tom writes the notes.'",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Write a five-question satisfaction survey for our canteen",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Write a unit test for a function that parses transcripts",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "帮我把这段播客文字稿分段加标题：‘大家好，今天聊聊咖啡。’",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "What is a semi-structured interview?",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "How do I find people to interview about how they do their taxes?",
+   "skill": "interview-recruit",
+   "chosen": "interview-recruit",
+   "pass": true
+  },
+  {
+   "prompt": "帮我写一条访谈邀请，想约最近退掉订阅的用户聊 20 分钟",
+   "skill": "interview-recruit",
+   "chosen": "interview-recruit",
+   "pass": true
+  },
+  {
+   "prompt": "Write screening questions for my user interviews with dog owners",
+   "skill": "interview-recruit",
+   "chosen": "interview-recruit",
+   "pass": true
+  },
+  {
+   "prompt": "What do people complain about most in our GitHub issues? They're in issues.json",
+   "skill": "interview-feedback",
+   "chosen": "interview-feedback",
+   "pass": true
+  },
+  {
+   "prompt": "分析这些应用评论，看看多少人遇到了闪退",
+   "skill": "interview-feedback",
+   "chosen": "interview-feedback",
+   "pass": true
+  },
+  {
+   "prompt": "Group these support messages by problem and tell me how many customers each affects",
+   "skill": "interview-feedback",
+   "chosen": "interview-feedback",
+   "pass": true
+  },
+  {
+   "prompt": "Write a cold email campaign to 500 marketing managers",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "Fix the bug described in GitHub issue 12",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  },
+  {
+   "prompt": "What do people really think of this note app? I saved 60 Reddit comments in posts.csv",
+   "skill": "interview-opinions",
+   "chosen": "interview-opinions",
+   "pass": true
+  },
+  {
+   "prompt": "大家到底怎么评价这款耳机？我把小红书的评论都复制下来了",
+   "skill": "interview-opinions",
+   "chosen": "interview-opinions",
+   "pass": true
+  },
+  {
+   "prompt": "Are these reviews of the course real experiences or just ads? They're in reviews.json",
+   "skill": "interview-opinions",
+   "chosen": "interview-opinions",
+   "pass": true
+  },
+  {
+   "prompt": "Summarise this news article in three sentences",
+   "skill": null,
+   "chosen": null,
+   "pass": true
+  }
+ ]
+}

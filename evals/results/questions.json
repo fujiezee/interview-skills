@@ -1,0 +1,101 @@
+{
+ "model": "Claude Sonnet, as a subagent",
+ "passed": 8,
+ "total": 8,
+ "cases": [
+  {
+   "name": "leading and good",
+   "expected": [
+    1,
+    3
+   ],
+   "found": [
+    1,
+    3
+   ],
+   "answer": "1. **\"Don't you hate doing invoices?\"** Leading: \"Don't you hate\" hands them the feeling.\n   Better: \"Walk me through the last time you did your invoices.\"\n2. **\"When did you last send an invoice?\"** Good. It asks for a real event.\n3. **\"Wouldn't an automatic tool save you a lot of time?\"** Leading (\"Wouldn't … save you a lot of time\") and about the future, and it pitches your idea.\n   Better: \"What do you use for invoicing now? How long did it take last time?\"\n4. **\"What did you do when the client paid late?\"** Good. It asks about behaviour. If you don't yet know that a client has paid late, ask first: \"When was a payment last late?\"\n\n**Order:** ask 2 first, then the walk-through, then 4.\n\nWEAK: 1, 3",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "all good",
+   "expected": [],
+   "found": [],
+   "answer": "1. **\"Tell me about the last time you moved house.\"** Good: open and about a real event.\n2. **\"What did you do first?\"** Good.\n3. **\"What went wrong, if anything?\"** Good. \"if anything\" leaves room for \"nothing\".\n4. **\"What did it cost you in the end?\"** Good. If they answer only with money, follow up with \"And apart from money?\"\n\nThe order works too. An optional follow-up for what they did about a problem: \"What did you do then?\"\n\nWEAK: none",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "future",
+   "expected": [
+    2,
+    4
+   ],
+   "found": [
+    2,
+    4
+   ],
+   "answer": "1. **\"How do you plan your meals now?\"** Fine as an opener. It assumes they plan, so be ready for \"I don't\"; \"How did you decide what to eat this week?\" avoids that.\n2. **\"Would you use an app that plans them for you?\"** About the future, and it sells the idea. A yes costs them nothing.\n   Better: \"What have you tried to make deciding meals easier? Why did you stop, or keep using it?\"\n3. **\"What did you cook yesterday?\"** Good: a real event. Follow with \"When did you decide on it?\"\n4. **\"How much would you pay for such an app?\"** A guess about the future.\n   Better: \"Have you paid for anything to help with meals, such as a subscription or a meal kit? What did it cost?\"\n\n**Order:** start with 3, then 1. To test paying for your app itself, a pre-order or paid trial is a better tool than an interview.\n\nWEAK: 2, 4",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "two in one",
+   "expected": [
+    1
+   ],
+   "found": [
+    1
+   ],
+   "answer": "1. **\"How often do you back up your files, and what does it cost you, and who does it?\"** Three questions in one; people usually answer only one. \"How often\" also invites an idealised habit.\n   Better, one at a time: \"When did you last back up your files?\" then \"Who did it?\" then \"What did it take, in time or money?\"\n2. **\"When was the last time you lost a file?\"** Good: a real event. If they never have, accept that; it is a result.\n3. **\"What did you do then?\"** Good.\n\nWEAK: 1",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "Chinese",
+   "expected": [
+    1,
+    3
+   ],
+   "found": [
+    1,
+    3
+   ],
+   "answer": "1. **\"你是不是也觉得记账特别麻烦？\"** Leading: \"你是不是也觉得…特别麻烦\" asks them to agree.\n   Better: \"上次记账的过程，能从头讲一下吗？\" (Can you walk me through the last time you did your books?)\n2. **\"上次记账是什么时候？\"** Good: a real event.\n3. **\"如果有个工具能自动记账，你会买吗？\"** Hypothetical and about the future, and it pitches the idea. A polite yes is likely.\n   Better: \"为了记账，你试过什么办法？花过钱吗？\" You can split it in two: \"试过什么办法？\" then \"花过多少钱？\" (What have you tried? What did you spend?)\n4. **\"当时是怎么做的？\"** Good, as long as it follows a specific occasion. Place it right after question 2.\n\n**Order:** 2, 4, then the replacements for 1 and 3.\n\nWEAK: 1, 3",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "selling",
+   "expected": [
+    1
+   ],
+   "found": [
+    1
+   ],
+   "answer": "1. **\"We are building the best shift planner for clinics. What do you think of it?\"** Selling: \"the best shift planner\" asks for a compliment, and it colours every answer after it.\n   Better: leave the idea out, or keep it for the very end. Open with \"Tell me about the last time you needed a shift plan.\"\n2. **\"Who made last month's shift plan?\"** Good: a fact about a real event.\n3. **\"How long did it take?\"** Good. If the person did not make the plan, ask the one who did.\n\nYou could add: \"What changed after the plan was published, and what did you do?\"\n\nWEAK: 1",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "plain fact question is fine",
+   "expected": [],
+   "found": [],
+   "answer": "1. **\"Do you send invoices yourself?\"** Good: a plain yes-or-no question is fine for checking a fact.\n2. **\"When was the last one?\"** Good.\n3. **\"Walk me through how you did it.\"** Good: it gets behaviour in detail.\n4. **\"How did you feel about how it went?\"** Good: an opinion question is fine after an event, and it does not suggest an answer.\n\nNothing needs changing. To learn what it costs them, you could add: \"What have you tried to make it easier?\"\n\nWEAK: none",
+   "pass": true,
+   "round": 2
+  },
+  {
+   "name": "people in general",
+   "expected": [
+    2
+   ],
+   "found": [
+    2
+   ],
+   "answer": "1. **\"When did you last hire someone?\"** Good: a real event.\n2. **\"Do most managers struggle with hiring?\"** About people in general, and \"struggle\" suggests the answer. They can only guess about others.\n   Better: \"What was the hardest part of the last time you hired?\" or, more neutral, \"Walk me through your last hire.\"\n3. **\"What happened with the last person you interviewed?\"** Good. Follow with \"What did you do then?\"\n\n**Order:** 1, the walk-through, then 3. An interview cannot tell you how many managers have this problem; a survey of a suitable sample is the tool for that.\n\nWEAK: 2",
+   "pass": true,
+   "round": 2
+  }
+ ]
+}
