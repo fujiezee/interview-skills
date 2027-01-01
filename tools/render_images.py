@@ -111,6 +111,6 @@ if __name__ == "__main__":
     for theme, colors in THEMES.items():
         for lang, words in WORDS.items():
             suffix = f"{theme}.png" if lang == "en" else f"zh-{theme}.png"
-            jobs += [(f"hero-{suffix}", hero(colors, words), colors, 2), (f"loop-{suffix}", loop(colors, words), colors, 2)]
+            jobs.append((f"loop-{suffix}", loop(colors, words), colors, 2))
     with cf.ThreadPoolExecutor(3) as pool:
         list(pool.map(lambda j: render(chrome, *j), jobs))

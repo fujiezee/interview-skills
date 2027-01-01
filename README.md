@@ -1,14 +1,14 @@
-# interview-skills
+# Customer interview skills for Claude Code and Codex
 
 English | [简体中文](README.zh-CN.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <img src="assets/hero-light.png" alt="What did they really say? A quote found in the transcript is kept, an invented one is refused. In a made-up example 2 of 5 people did it, 3 were needed, so the idea did not hold up.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <img src="assets/readme/hero-light.svg" alt="In made-up interviews, what someone did is kept apart from what they say they would do, a quote that is not in the transcript is refused, and the idea fails because 2 of 5 people did it.">
 </picture>
 
-Agent skills for customer interviews and feedback. They help you ask without
-leading, take exact quotes, and find out whether your idea holds up.
+**interview-skills** helps you ask customers without leading them, take exact
+quotes from interviews and feedback, and find out whether your idea holds up.
 
 ```text
 /plugin marketplace add fujiezee/interview-skills
@@ -114,6 +114,8 @@ as `A1`, `A2`, and email addresses are removed; names inside a message are not.
   experience into Xiaohongshu (RedNote) notes, and learn from your own numbers.
 - [appstore-skills](https://github.com/fujiezee/appstore-skills): check an app
   against Apple's review guidelines, and answer a rejection with checked quotes.
+- [animated-github-readme](https://github.com/fujiezee/animated-github-readme): turn
+  a real run of your project into an animated README image, and help people find it.
 
 ## Development
 
