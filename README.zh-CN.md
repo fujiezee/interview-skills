@@ -1,13 +1,13 @@
-# interview-skills
+# 做用户访谈的 Claude Code / Codex skills
 
 [English](README.md) | 简体中文
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.png">
-  <img src="assets/hero-zh-light.png" alt="他们到底说了什么？原文里有的引文保留，编造的拒绝保存。虚构示例里 5 人中有 2 人做过，需要 3 人，所以想法不成立。">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero.zh-dark.svg">
+  <img src="assets/readme/hero.zh-light.svg" alt="虚构访谈：做过的和只是说说的分开记，原文里没有的引文不保存，5 人中只有 2 人做过，所以想法不成立。">
 </picture>
 
-做用户访谈的 agent skills：帮你问得不带诱导，提取一字不差的原话，弄清想法到底成不成立。
+**interview-skills** 帮你问得不带诱导，提取一字不差的原话，弄清想法到底成不成立。
 
 ```text
 /plugin marketplace add fujiezee/interview-skills
@@ -86,6 +86,7 @@ npx skills add fujiezee/interview-skills --skill interview-notes
 - [reddit-skills](https://github.com/fujiezee/reddit-skills)：在 Reddit 发帖前先查社区规则，并从被删的帖子里学习。
 - [xiaohongshu-skills](https://github.com/fujiezee/xiaohongshu-skills)：把真实经历写成小红书笔记，再从自己的数据里学习。
 - [appstore-skills](https://github.com/fujiezee/appstore-skills)：提交前对照苹果审核指南检查 App，被拒后写出引用准确的回复。
+- [animated-github-readme](https://github.com/fujiezee/animated-github-readme)：把项目真实的运行结果做成会动的 README 首图，并让别人搜得到它。
 
 ## 开发
 

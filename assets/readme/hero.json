@@ -1,0 +1,12 @@
+{
+  "name": "interview-skills",
+  "title": ["They say they love it.", "Did they do it?"],
+  "tagline": "Agent skills for customer interviews: exact quotes, and counts of what people did.",
+  "alt": "In made-up interviews, what someone did is kept apart from what they say they would do, a quote that is not in the transcript is refused, and the idea fails because 2 of 5 people did it.",
+  "palette": "graphite",
+  "scenes": [
+    {"label": "Sort the quotes", "run": "demo", "lines": [1, 6, 7, 8], "mark": [7], "note": "\"Would\" is not \"did\", so it does not count as proof"},
+    {"label": "Refuse", "run": "demo", "lines": [15], "mark": [15], "note": "Nobody said this, so it is not saved"},
+    {"label": "Decide", "run": "demo", "lines": [3, 4, 17, 18, 20], "mark": [17], "note": "The line was 3 of 5, set before the interviews"}
+  ]
+}
